@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayX Copy Engine</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .status {
+            text-align: center;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="status" id="status-text">Processing Matrix...</div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const textToCopy = urlParams.get('text');
+
+        if (textToCopy) {
+            navigator.clipboard.writeText(decodeURIComponent(textToCopy))
+                .then(() => {
+                    document.getElementById('status-text').innerText = "Copied to Clipboard!";
+                    tg.showNotification("Copied to clipboard!");
+                    setTimeout(() => { tg.close(); }, 500);
+                })
+                .catch(err => {
+                    document.getElementById('status-text').innerText = "Copy Failed!";
+                    setTimeout(() => { tg.close(); }, 1000);
+                });
+        } else {
+            document.getElementById('status-text').innerText = "No data detected.";
+            setTimeout(() => { tg.close(); }, 1000);
+        }
+    </script>
+</body>
+  </html>
